@@ -18,3 +18,4 @@ use Termwind\Components\Raw;
 Route::get('/',[PhoneController::class,'index']);
 Route::post('/insert',[PhoneController::class,'insert']);
 Route::get('/delete/{id}',[PhoneController::class,'delete']); //dynamic route
+Route::post('/edit/{id}',[PhoneController::class,'edit']);

@@ -61,7 +61,7 @@
                         <div class="modal-body">
                             <form id="form" action="{{ url('insert') }}" method="post" enctype="multipart/form-data">
                                 @csrf
-                                <input type="text" id="id">
+                                <input type="hidden" id="id">
                                 <div class="mb-2">
                                     <label for="" class="form-label">Model</label>
                                     <input type="text" class="form-control" name="model" id="model" placeholder="Model">
@@ -103,6 +103,7 @@
             $('#update').hide()
             $('#exampleModalLabel').text('Add Phone')
             $('#form').attr('action','{{ url("insert") }}')
+            $('#form')[0].reset()
         })
         $(document).on('click','#edit',function(){
             $('#save').hide()
@@ -123,7 +124,7 @@
             $('#description').val(description)
             $('#id').val(id)
 
-            $('#form').attr('action','{{ url("insert") }}')
+            $('#form').attr('action',`{{ url('edit/${id}') }}`)
         })
     })
 </script>
