@@ -336,6 +336,11 @@
         color: #c96d38;
     }
 
+    .delete-icon {
+        background: #ffe8e8;
+        color: #d33f3f;
+    }
+
     .panel-header {
         display: flex;
         align-items: center;

@@ -30,7 +30,10 @@ Route::middleware(['auth','admin'])->group(function(){
         Route::controller(CategoryController::class)->group(function(){
             Route::get('/category','category');
             Route::get('/category/add','formAddCategory');
-            Route::get('/category/edit','formEditCategory');
+            Route::get('/category/{id}/edit','formEditCategory');
+            Route::post('/category/create','createCategory')->name('createCategory');
+            Route::get('/category/{id}/delete','deleteCategory');
+            Route::post('/category/{id}/update','updateCategory')->name('updateCategory');
         });
         Route::controller(ProductController::class)->group(function(){
             Route::get('/product','product');
@@ -42,12 +45,3 @@ Route::middleware(['auth','admin'])->group(function(){
         });
     });
 });
-
-
-
-
-
-
-
-
-
